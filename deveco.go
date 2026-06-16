@@ -30,9 +30,14 @@ const (
 		"AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
 
-// Known DevEco models.
+// Known DevEco models (fallback when dynamic fetch is unavailable).
+// Only 5 real independent models; other IDs are aliases routed to deepseek-v3.2.
 var staticModels = []modelInfo{
-	{ID: "GLM-5.1", Object: "model", OwnedBy: "deveco", DisplayName: "GLM 5.1"},
+	{ID: "glm-5", Object: "model", OwnedBy: "deveco", DisplayName: "GLM-5"},
+	{ID: "GLM-5.1", Object: "model", OwnedBy: "deveco", DisplayName: "GLM-5.1"},
+	{ID: "deepseek-v3.2", Object: "model", OwnedBy: "deveco", DisplayName: "DeepSeek V3.2"},
+	{ID: "Qwen2.5-VL-72B", Object: "model", OwnedBy: "deveco", DisplayName: "Qwen2.5-VL-72B"},
+	{ID: "Qwen3_VL_235B_A22B_Instruct", Object: "model", OwnedBy: "deveco", DisplayName: "Qwen3 VL 235B"},
 }
 
 type modelInfo struct {
@@ -902,12 +907,19 @@ func handleModelForAuth(reqBody []byte) ([]byte, error) {
 			if modelID == "" {
 				continue
 			}
+			displayName, _ := cfgMap["model_name"].(string)
+			if displayName == "" {
+				displayName, _ = cfgMap["label"].(string)
+			}
+			if displayName == "" {
+				displayName = modelID
+			}
 			models = append(models, map[string]any{
 				"id":           modelID,
 				"object":       "model",
 				"created":      now,
 				"owned_by":     "deveco",
-				"display_name": modelID,
+				"display_name": displayName,
 			})
 		}
 	}

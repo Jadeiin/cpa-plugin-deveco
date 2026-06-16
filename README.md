@@ -13,11 +13,17 @@ A CLIProxyAPI plugin that provides DevEco Code (Huawei) as an upstream provider,
 
 ## Supported Models
 
-| Model | Description |
-|-------|-------------|
-| GLM-5.1 | ZhipuAI GLM 5.1 |
+| Model ID | Type | Context | Output Limit | Reasoning | Description |
+|----------|------|---------|--------------|-----------|-------------|
+| `glm-5` | Text | 200K | 131K | ✅ | ZhipuAI GLM-5, supports tool calling |
+| `GLM-5.1` | Text | 170K | 131K | ✅ | **Default model**, 50 req/min |
+| `deepseek-v3.2` | Text | 64K | 8K | ✅ | DeepSeek V3.2 (14 aliases route here) |
+| `Qwen2.5-VL-72B` | Text+Image | 32K | 8K | ❌ | Multimodal vision |
+| `Qwen3_VL_235B_A22B_Instruct` | Text+Image | 32K | 8K | ❌ | Multimodal vision |
 
-Additional models are fetched dynamically from DevEco's model config API when a valid access token is available. The upstream response structure is `body.inner_models[].model_configs[].model_id`.
+> **Alias note**: `deepseek-r1`, `qwen3-235b`, `qwen3-30b`, `glm-4-plus`, `glm-4-flash`, `doubao-pro-128k`, `yi-large`, `moonshot-v1-128k`, `ernie-4.0`, `claude-3-sonnet`, `claude-3-haiku`, `llama3.1-405b`, `mistral-large`, `gemma-2-27b`, `pangu-5` all route to `deepseek-v3.2` (not independent models).
+
+Additional models may be available via dynamic fetch from DevEco's model config API (`/codeGenie/modelConfig`) when a valid access token is present.
 
 ## Auth File Format
 

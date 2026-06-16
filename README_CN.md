@@ -13,11 +13,17 @@
 
 ## 支持的模型
 
-| 模型 | 描述 |
-|------|------|
-| GLM-5.1 | 智谱 AI GLM 5.1 |
+| 模型 ID | 类型 | 上下文 | 输出上限 | 推理 | 说明 |
+|---------|------|--------|----------|------|------|
+| `glm-5` | 文本 | 200K | 131K | ✅ | 智谱 GLM-5，支持工具调用 |
+| `GLM-5.1` | 文本 | 170K | 131K | ✅ | **默认模型**，50次/分钟 |
+| `deepseek-v3.2` | 文本 | 64K | 8K | ✅ | DeepSeek V3.2（14个别名路由到此） |
+| `Qwen2.5-VL-72B` | 文本+图片 | 32K | 8K | ❌ | 多模态视觉 |
+| `Qwen3_VL_235B_A22B_Instruct` | 文本+图片 | 32K | 8K | ❌ | 多模态视觉 |
 
-当有有效的 access token 时，会从 DevEco 的模型配置 API 动态获取额外的模型。上游响应结构为 `body.inner_models[].model_configs[].model_id`。
+> **别名说明**：`deepseek-r1`、`qwen3-235b`、`qwen3-30b`、`glm-4-plus`、`glm-4-flash`、`doubao-pro-128k`、`yi-large`、`moonshot-v1-128k`、`ernie-4.0`、`claude-3-sonnet`、`claude-3-haiku`、`llama3.1-405b`、`mistral-large`、`gemma-2-27b`、`pangu-5` 全部路由到 `deepseek-v3.2`，并非独立模型。
+
+当有有效的 access token 时，可能会通过 DevEco 的模型配置 API（`/codeGenie/modelConfig`）动态获取更多可用模型。
 
 ## 认证文件格式
 

@@ -375,6 +375,20 @@ func TestHandleModelStatic(t *testing.T) {
 	if len(models) != len(staticModels) {
 		t.Errorf("got %d models, want %d", len(models), len(staticModels))
 	}
+
+	// Verify at least GLM-5.1 and deepseek-v3.2 are in the static list.
+	modelIDs := make(map[string]bool)
+	for _, m := range models {
+		mMap, _ := m.(map[string]any)
+		if id, ok := mMap["id"].(string); ok {
+			modelIDs[id] = true
+		}
+	}
+	for _, expected := range []string{"GLM-5.1", "deepseek-v3.2", "Qwen2.5-VL-72B"} {
+		if !modelIDs[expected] {
+			t.Errorf("missing expected model %q in static list", expected)
+		}
+	}
 }
 
 func TestParseJWTPayload(t *testing.T) {
